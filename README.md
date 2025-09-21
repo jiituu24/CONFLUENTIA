@@ -1,73 +1,130 @@
-# Welcome to your Lovable project
+# Confluentia: Health Report Analysis & Insight Engine
 
-## Project info
+**Confluentia** is a prototype web app designed for the Confluentia Hackathon. It automates the extraction, interpretation, and presentation of health report data to help users understand their medical test results quickly and clearly.
 
-**URL**: https://lovable.dev/projects/d3f64af9-6312-4826-ad14-ea0a61538e49
+---
 
-## How can I edit this code?
+## 🚀 Features
 
-There are several ways of editing your application.
+- Upload health reports in **CSV / Excel / PDF** formats  
+- Extract key biomarkers (e.g. Hemoglobin, Glucose, Cholesterol) from the uploaded reports  
+- Normalize test names and units, detect abnormal results  
+- Simple, clean UI to display results and actionable insights  
 
-**Use Lovable**
+---
 
-Simply visit the [Lovable Project](https://lovable.dev/projects/d3f64af9-6312-4826-ad14-ea0a61538e49) and start prompting.
+## 📁 Project Structure
 
-Changes made via Lovable will be committed automatically to this repo.
-
-**Use your preferred IDE**
-
-If you want to work locally using your own IDE, you can clone this repo and push changes. Pushed changes will also be reflected in Lovable.
-
-The only requirement is having Node.js & npm installed - [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating)
-
-Follow these steps:
-
-```sh
-# Step 1: Clone the repository using the project's Git URL.
-git clone <YOUR_GIT_URL>
-
-# Step 2: Navigate to the project directory.
-cd <YOUR_PROJECT_NAME>
-
-# Step 3: Install the necessary dependencies.
-npm i
-
-# Step 4: Start the development server with auto-reloading and an instant preview.
-npm run dev
 ```
 
-**Edit a file directly in GitHub**
+CONFLUENTIA/
+├── src/                  # Front-end code (React + TypeScript + UI components)
+├── public/               # Static assets and index.html
+├── components/           # Reusable UI components
+├── styles/               # Global & utility styles (Tailwind CSS)
+├── utils/                # Utility functions (parsing, normalization, etc.)
+├── data-extract/         # Module handling data extraction logic
+├── package.json          # npm dependencies and scripts
+├── tsconfig.json         # TypeScript configuration
+├── vite.config.ts        # Build / dev server configuration
+└── README.md             # This file
 
-- Navigate to the desired file(s).
-- Click the "Edit" button (pencil icon) at the top right of the file view.
-- Make your changes and commit the changes.
+````
 
-**Use GitHub Codespaces**
+---
 
-- Navigate to the main page of your repository.
-- Click on the "Code" button (green button) near the top right.
-- Select the "Codespaces" tab.
-- Click on "New codespace" to launch a new Codespace environment.
-- Edit files directly within the Codespace and commit and push your changes once you're done.
+## 🛠 Tech Stack
 
-## What technologies are used for this project?
+| Layer            | Tech / Tools                                |
+|------------------|-----------------------------------------------|
+| Front-end        | React, TypeScript, Vite                     |
+| UI Framework     | Tailwind CSS, shadcn-ui                      |
+| Data Extraction  | Python (pandas, PyMuPDF / PDF parsing), regex|
+| Deployment       | (Optional) Vercel / Netlify / Lovable         |
 
-This project is built with:
+---
 
-- Vite
-- TypeScript
-- React
-- shadcn-ui
-- Tailwind CSS
+## ⚙ Setup & Run Locally
 
-## How can I deploy this project?
+1. **Clone the repository**
+   ```bash
+   git clone https://github.com/jiituu24/CONFLUENTIA.git
+   cd CONFLUENTIA
+````
 
-Simply open [Lovable](https://lovable.dev/projects/d3f64af9-6312-4826-ad14-ea0a61538e49) and click on Share -> Publish.
+2. **Install dependencies**
+   Make sure you have Node.js and npm installed.
 
-## Can I connect a custom domain to my Lovable project?
+   ```bash
+   npm install
+   ```
 
-Yes, you can!
+3. **Start the dev server**
 
-To connect a domain, navigate to Project > Settings > Domains and click Connect Domain.
+   ```bash
+   npm run dev
+   ```
 
-Read more here: [Setting up a custom domain](https://docs.lovable.dev/features/custom-domain#custom-domain)
+4. Open your browser at `http://localhost:3000` (or another address printed by the terminal) to see the app.
+
+---
+
+## 🧾 Data Extraction Module (Backend / Python)
+
+*(If separated or integrated via API)*
+
+* Extracts data from uploaded reports:
+
+  * Reads CSV / Excel via `pandas`
+  * Parses text from PDF using `PyMuPDF` (or similar)
+  * Uses regex + table detection to find test names & values
+  * Normalizes units & test names (mapping common aliases)
+  * Returns structured output (JSON / CSV) for front-end to display
+
+---
+
+## ✅ How to Use (User Flow)
+
+1. Upload a health report file (CSV, Excel, or PDF).
+2. The system parses and extracts relevant biomarkers.
+3. The front-end displays:
+
+   * A table of extracted tests, values, and units
+   * Status of each (low / normal / high) based on reference ranges
+   * Visual cues (color, icons) for abnormal values
+
+---
+
+## 📚 Reference Ranges & Knowledge Base
+
+* Basic reference ranges used (for demo / prototype) are pulled from public sources (e.g. NIH, WHO, Mayo Clinic)
+* Aliases for test names (e.g. `Hb → Hemoglobin`, `TSH`, `Vit D`) are configured in utils / mapper
+
+---
+
+## 🧪 Testing & Sample Data
+
+* Include sample reports (CSV, PDF) in `/sample_data/` directory for testing
+* Run tests (if implemented) for regex parsing, alias mapping, unit normalization
+
+---
+
+## 🔮 Roadmap / Next Steps
+
+* Add more biomarkers and make reference ranges configurable per user (age/gender)
+* Improve OCR capability for scanned reports
+* Add visualization of trends over time (graphs)
+* Integrate predictive insights (risk estimation)
+* Build a backend / API to support multiple user accounts & data persistence
+
+---
+
+## 🧑‍💻 Contributors
+
+* Team - 404 Solver
+
+---
+
+Thanks for checking out **Confluentia**! Feedback & PRs welcome.
+
+---
